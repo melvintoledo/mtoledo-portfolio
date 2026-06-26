@@ -51,7 +51,7 @@ export const socials: SocialLink[] = [
   },
   {
     label: "LinkedIn",
-    href: "https://www.linkedin.com/in/melvin-andrew-toledo",
+    href: "https://www.linkedin.com/in/melvin-andrew-toledo-30304830b/",
     handle: "linkedin.com/in/melvin-andrew-toledo",
   },
   {
