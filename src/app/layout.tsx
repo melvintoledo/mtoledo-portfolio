@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
+import { GridSpotlight } from "@/components/grid-spotlight";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
 
@@ -70,6 +71,8 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
+          {/* Page-wide faint grid + cursor spotlight (single source of truth) */}
+          <GridSpotlight />
           <a
             href="#top"
             className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"

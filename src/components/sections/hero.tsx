@@ -4,6 +4,7 @@ import Link from "next/link";
 import { motion, useReducedMotion, type Variants } from "motion/react";
 import { ArrowRight, Award, Download, Rocket, Server } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
+import { GridSpotlight } from "@/components/grid-spotlight";
 import { profile } from "@/content/profile";
 import { cn } from "@/lib/utils";
 
@@ -30,13 +31,15 @@ export function Hero() {
       id="top"
       className="relative isolate overflow-hidden px-6 pb-20 pt-28 sm:pt-32"
     >
-      {/* Subtle grid that fades from the top — texture without decoration */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_55%_45%_at_50%_0%,#000_55%,transparent_100%)]"
-      >
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,var(--border)_1px,transparent_1px),linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] bg-[size:46px_46px] opacity-60" />
-      </div>
+      {/* Slightly stronger baseline grid for the hero — the SAME GridSpotlight,
+          static + contained, phase-aligned with the global one (no doubling).
+          The global instance in layout.tsx still draws the cursor spotlight here. */}
+      <GridSpotlight
+        contained
+        interactive={false}
+        baseOpacity={0.9}
+        baseMask="radial-gradient(ellipse 70% 70% at 50% 50%, #000 40%, transparent 100%)"
+      />
 
       <motion.div
         variants={container}
